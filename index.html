@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#08181e">
+  <meta name="description" content="雨幕三十日：暴雨随机降临的三十天，与十六位神秘学家一起辨认雨幕边界，寻找非对称核素 R 的庇护。">
+  <title>雨幕三十日 · 重返未来1999 生存观测</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b252c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e3bd7d' stroke-width='2'/%3E%3Cpath d='M32 14c6 10 10 15 10 23a10 10 0 11-20 0c0-8 4-13 10-23z' fill='%23e3bd7d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="backdrop-ambient"></div>
+<div id="app" data-screen="loading">
+  <!-- 加载 -->
+  <section id="screen-loading" class="screen active">
+    <div class="load-wrap">
+      <div class="load-emblem" aria-hidden="true">
+        <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="64" class="ring1"/><circle cx="70" cy="70" r="52" class="ring2"/><path d="M70 20 L80 58 L118 70 L80 82 L70 120 L60 82 L22 70 L60 58 Z" class="star"/><circle cx="70" cy="70" r="11" class="core"/><path d="M20 70h100 M70 20v100" class="cross"/></svg>
+      </div>
+      <p class="eyebrow">REVERSE: 1999 · FAN OBSERVATION LOG</p>
+      <h1 class="logo-small">雨幕三十日</h1>
+      <p class="load-quote">“雨滴从地面升向天空，<br>把一切带回从前。”</p>
+      <div class="load-bar"><i id="loadBarFill"></i></div>
+      <div class="load-status"><span id="loadStatus">正在校准观测仪……</span><span id="loadPct">0%</span></div>
+      <div class="load-foot">独立创作 · 非官方 · 资源版权归深蓝互动所有</div>
+    </div>
+  </section>
+
+  <!-- 主界面 -->
+  <section id="screen-home" class="screen home-screen">
+    <div class="home-bg"></div>
+    <div class="home-veil"></div>
+    <div class="rain-layer"></div>
+    <div class="home-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <button id="btn-home-sound" class="round-ghost home-sound music-btn" type="button" title="音乐" aria-label="音乐">♫</button>
+    <div class="home-content">
+      <div class="home-top">
+        <p class="eyebrow gold">神秘学生存观测录</p>
+        <div class="clock-sigil" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4ba"/><stop offset=".5" stop-color="#c69c58"/><stop offset="1" stop-color="#8b6a3b"/></linearGradient></defs>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="url(#gg)" stroke-width="1.2" opacity=".55"/>
+            <circle cx="100" cy="100" r="82" fill="none" stroke="url(#gg)" stroke-width=".7" stroke-dasharray="2 6" opacity=".7"/>
+            <circle cx="100" cy="100" r="68" fill="rgba(8,24,30,.55)" stroke="url(#gg)" stroke-width="1.8"/>
+            <g stroke="url(#gg)" stroke-width="1.2" opacity=".75">
+              <path d="M100 20v8M100 172v8M20 100h8M172 100h8M43 43l6 6M151 151l6 6M157 43l-6 6M49 151l-6 6"/>
+            </g>
+            <g class="clock-hands" style="transform-origin:100px 100px"><path d="M100 100V47" stroke="#f6e2b3" stroke-width="2.2" stroke-linecap="round"/></g>
+            <g class="clock-hands slow" style="transform-origin:100px 100px"><path d="M100 100V64" stroke="#e2bd7d" stroke-width="1.5" stroke-linecap="round"/></g>
+            <path d="M100 71c7 12 13 20 13 30a13 13 0 1 1-26 0c0-10 6-18 13-30z" fill="none" stroke="url(#gg)" stroke-width="1.1" opacity=".75"/>
+            <circle cx="100" cy="100" r="5" fill="#e7c482"/>
+            <path d="M31 111c18 8 40 8 56 0M113 89c16-8 38-8 56 0" fill="none" stroke="url(#gg)" stroke-width=".8" opacity=".55"/>
+          </svg>
+        </div>
+        <h1 class="home-title">雨幕三十日</h1>
+        <div class="home-english">THIRTY DAYS BENEATH THE STORM</div>
+        <div class="ornament-line"><span></span><i>✦</i><span></span></div>
+        <p class="home-poem">第一场暴雨之后，世界被反复抛回过去。<br>这里没有英雄，只有一群不肯被擦掉的人。</p>
+      </div>
+      <div class="home-bottom">
+        <p class="home-lead">三十天里，辨认雨幕的边界，<br>寻找沉默的“核素 R”，<br>或者，把最后 0.49% 的奇迹握在手里。</p>
+        <div class="home-actions">
+          <button id="btn-start" class="btn btn-primary" type="button"><span>开始观测</span><small>NEW OBSERVATION</small></button>
+          <button id="btn-continue" class="btn btn-secondary hide" type="button"><span>继续观测</span><small id="continueSub">—</small></button>
+        </div>
+        <div class="home-social">
+          <label for="playerNickname">观测员昵称</label>
+          <input id="playerNickname" type="text" maxlength="12" placeholder="填写昵称（用于排行榜）" autocomplete="off" spellcheck="false">
+          <button id="btnLeaderboard" class="btn btn-secondary home-board-btn" type="button"><span>排行榜</span><small>LEADERBOARD</small></button>
+        </div>
+        <div class="home-meta">
+          <span><b>30</b> 天</span><i></i><span><b>74</b> 位角色</span><i></i><span><b>0.49%</b> 的奇迹</span>
+        </div>
+      <div class="home-records">
+        <div><span>单局最高分</span><b id="bestScore">0</b></div>
+        <div><span>累计总分</span><b id="totalScore">0</b></div>
+        <div><span>已完成观测</span><b id="runsCount">0 局</b></div>
+        <div><span>霍夫曼结成功</span><b id="knotWins">0 次</b></div>
+      </div>
+        <div class="home-foot">点击开始即进入观测记录 · 进度自动保存在本机</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 角色选择 -->
+  <section id="screen-select" class="screen select-screen">
+    <div class="select-bgsym" aria-hidden="true"></div>
+    <header class="select-head">
+      <button id="btn-select-back" class="pill-btn" type="button">‹ 返回</button>
+      <div class="select-title-wrap"><p class="eyebrow gold">司辰小队 · 人员遴选</p><h2>选择你的角色</h2></div>
+      <div class="select-count"><b id="rosterCount">74</b><small>可选角色</small></div>
+    </header>
+    <p class="select-lead">选择一位神秘学家进入第七码头街区。其余可选同伴与街区居民会留在城中——他们有自己的话、自己的怕，也有自己的活法。</p>
+    <div class="select-showcase" id="selectShowcase">
+      <div class="showcase-art">
+        <div class="showcase-halo"></div>
+        <img id="selPortrait" src="assets/portraits/coppelia.webp" alt="所选角色立绘">
+        <div class="showcase-index" id="selIndex">01 / 16</div>
+        <div class="showcase-role" id="selRole">机械人偶 · 拉普拉斯的乐器</div>
+      </div>
+      <div class="showcase-info">
+        <div class="showcase-en" id="selEn">COPPÉLIA</div>
+        <h3 id="selName">珐琅眼</h3>
+        <p class="showcase-quote" id="selQuote"></p>
+        <div class="skill-box active-skill"><div class="skill-kicker"><span>主动</span><b id="selActiveName"></b><em id="selCooldown"></em></div><p id="selActiveDesc"></p></div>
+        <div class="skill-box passive-skill"><div class="skill-kicker"><span>被动</span><b id="selPassiveName"></b></div><p id="selPassiveDesc"></p></div>
+        <div class="tag-row" id="selTags"></div>
+      </div>
+    </div>
+    <div class="roster-wrap">
+      <div class="roster-label"><span>全部角色</span><span>点击查看技能与故事</span></div>
+      <div class="roster-rail" id="rosterRail"></div>
+    </div>
+    <div class="difficulty-row" id="difficultyRow"></div>
+    <div class="select-foot">
+      <div class="select-note"><span>初始携带：粮 ×1 · 水 ×1 · 药 ×1 · 平衡伞 ×1 · 霍夫曼结 ×1</span><span>霍夫曼结基础生还率 0.49%，部分角色可提升。</span></div>
+      <button id="btn-embark" class="btn btn-primary btn-embark" type="button"><span>启程 · 第 1 日</span><small>ENTER THE STORM</small></button>
+    </div>
+  </section>
+
+  <!-- 游戏 -->
+  <section id="screen-game" class="screen game-screen">
+    <header class="game-head">
+      <div class="head-row">
+        <button id="btn-menu" class="pill-btn dark" type="button">‹ 暂停</button>
+        <div class="day-clock"><b id="dayLabel">第 1 / 30 天</b><span id="timeLabel">08:00 · 清晨</span></div>
+        <div class="speed-group" id="speedGroup"><button type="button" data-speed="1" class="active">1×</button><button type="button" data-speed="2">2×</button><button type="button" data-speed="3">3×</button></div>
+      </div>
+      <div class="resource-row">
+        <button class="res-chip" data-consume="food" type="button"><i class="res-ico food" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8"/><path d="M12 10C8.5 9.5 6 7.6 5 4c3.4.2 5.8 1.7 7 4.6C13.2 5.7 15.6 4.2 19 4c-1 3.6-3.5 5.5-7 6"/><path d="M12 15c-3 0-5.2-1.2-6.3-3.8 2.8-.2 5 .8 6.3 2.8 1.3-2 3.5-3 6.3-2.8C17.2 13.8 15 15 12 15z"/></svg></i><b id="resFood">2</b><small>食物</small></button>
+        <button class="res-chip" data-consume="water" type="button"><i class="res-ico water" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8c3 3.9 5.8 6.9 5.8 10.7a5.8 5.8 0 0 1-11.6 0C6.2 9.7 9 6.7 12 2.8z"/></svg></i><b id="resWater">2</b><small>饮水</small></button>
+        <button class="res-chip" data-consume="medicine" type="button"><i class="res-ico med" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.3 3h5.4v6.3H21v5.4h-6.3V21H9.3v-6.3H3V9.3h6.3z"/></svg></i><b id="resMedicine">1</b><small>药剂</small></button>
+        <div class="res-chip static collectible-chip" title="本局已获得的收藏品数量"><i class="res-ico collectible">藏</i><b id="resCollectibles">0</b><small>收藏品</small></div>
+        <div class="res-sep"></div>
+        <div class="res-chip static"><i class="res-ico guard">伞</i><b id="resUmbrella">1</b><small>平衡伞</small></div>
+        <div class="res-chip static"><i class="res-ico knot">结</i><b id="resKnot">1</b><small>霍夫曼结</small></div>
+        <div class="alive-chip"><i></i><span>同伴</span><b id="aliveNpc">15</b></div>
+        <button id="btn-game-music" class="music-mini" type="button" title="音乐" aria-label="音乐">♫</button>
+      </div>
+    </header>
+    <div id="viewport" class="viewport">
+      <canvas id="mapCanvas" width="720" height="520"></canvas>
+      <canvas id="spineCanvas" width="720" height="520"></canvas>
+      <canvas id="tagCanvas" width="720" height="520"></canvas>
+      <div id="vignette-top"></div>
+      <div id="stormBanner" class="storm-banner hide"></div>
+      <div id="wetnessHud" class="wetness-hud hide"><div class="wet-head"><span>回溯值</span><b id="wetNum">0</b><button id="megaEventBtn" class="mega-event-btn hide" type="button" title="查看赤雨裁定并贡献平衡伞">赤雨</button></div><div class="wet-bar"><i id="wetFill"></i></div><small id="wetHint">持续淋雨将溶解于雨幕</small></div>
+      <div id="buffChips" class="buff-chips"></div>
+      <div id="distressPanel" class="distress-panel hide"></div>
+      <button id="btn-recenter" class="map-btn" type="button" title="开启后视角持续跟随你，拖动地图可切回自由视角">◎ 视角跟随</button>
+      <button id="btn-legend" class="map-btn legend-btn" type="button">？图例</button>
+      <div class="joystick" id="joystick" aria-label="移动摇杆">
+        <div class="joy-ring"></div>
+        <div class="joy-knob" id="joyKnob"><span>✥</span></div>
+        <button class="joy-btn joy-up" data-move="up" type="button" aria-label="向上">▲</button>
+        <button class="joy-btn joy-left" data-move="left" type="button" aria-label="向左">◀</button>
+        <button class="joy-btn joy-right" data-move="right" type="button" aria-label="向右">▶</button>
+        <button class="joy-btn joy-down" data-move="down" type="button" aria-label="向下">▼</button>
+      </div>
+        <div id="tutorialChip" class="tutorial-chip hide"></div>
+      <div id="zoneHint" class="zone-hint hide"></div>
+    </div>
+    <div class="quickbar">
+      <button id="btn-skill" class="quick skill" type="button"><i>✦</i><div><b id="skillQuickName">技能</b><small id="skillQuickCd">就绪</small></div></button>
+      <button id="btn-umbrella" class="quick umbrella" type="button"><i>伞</i><div><b>平衡伞</b><small id="umbrellaQuick">可抵挡一次暴雨</small></div><em id="umbrellaCount">1</em></button>
+      <button id="btn-knot" class="quick knot" type="button"><i>结</i><div><b>霍夫曼结</b><small>暴雨中 · 生还 0.49%</small></div><em id="knotCount">1</em></button>
+      <button id="btn-context" class="quick context" type="button"><i>→</i><div><b id="contextTitle">走近目标</b><small id="contextSub">点击小人或站点</small></div></button>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab="profile" class="active">档案</button>
+      <button type="button" data-tab="action">行动</button>
+      <button type="button" data-tab="log">见闻</button>
+      <button id="btn-sheet-toggle" type="button">收起</button>
+    </nav>
+    <div id="sheet" class="sheet">
+      <div id="tab-profile" class="tab-pane"></div>
+      <div id="tab-action" class="tab-pane hide"></div>
+      <div id="tab-log" class="tab-pane hide"></div>
+    </div>
+  </section>
+
+  <!-- 结局 -->
+  <section id="screen-ending" class="screen ending-screen">
+    <div class="ending-bg" id="endingBg"></div>
+    <div class="ending-veil"></div>
+    <div class="ending-frame">
+      <p class="eyebrow gold" id="endingKicker">观测记录 · 终章</p>
+      <div class="ending-emblem" id="endingEmblem">✦</div>
+      <h2 id="endingTitle">第三十日的黎明</h2>
+      <p class="ending-sub" id="endingSub"></p>
+      <div class="ending-story" id="endingStory"></div>
+      <div class="ending-stats" id="endingStats"></div>
+      <div class="ending-epitaph" id="endingEpitaph"></div>
+      <div class="ending-actions">
+        <button id="btn-ending-again" class="btn btn-primary" type="button"><span>重新观测</span><small>TRY AGAIN</small></button>
+        <button id="btn-ending-home" class="btn btn-secondary" type="button"><span>返回主界面</span><small>BACK TO HOME</small></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="game-loading" class="game-loading hide" aria-live="polite">
+  <div class="gl-card"><div class="gl-emblem">☂</div><div class="gl-kicker">ENTERING THE STORM</div><h2>正在进入第七码头街区</h2><p id="gl-char">唤醒角色模型与 3D 街区……</p><div class="gl-bar"><i></i></div><small>高清街区材质 · 角色骨骼 · 雨幕演算</small></div>
+</div>
+<div id="music-panel" class="music-panel hide" role="dialog" aria-label="音乐">
+  <div class="mp-card">
+    <div class="mp-head"><div><small>MUSIC · 观测配乐</small><h3>音乐</h3></div><button id="musicClose" class="mp-close" type="button" aria-label="关闭音乐面板">×</button></div>
+    <div class="mp-now"><span>正在播放</span><b id="musicNow">相别</b><i id="musicState">播放中</i></div>
+    <div class="mp-row"><button id="musicToggle" class="mp-pill" type="button">音乐：开启</button><div class="mp-modes"><button type="button" data-music-mode="single">单曲循环</button><button type="button" data-music-mode="all">顺序播放</button></div></div>
+    <div id="musicList" class="mp-list"></div>
+    <div class="mp-vol"><label for="musicVolume">音量</label><input id="musicVolume" type="range" min="0" max="100" value="70" aria-label="音量"><b id="musicVolText">70%</b></div>
+    <p class="mp-note">点击曲目切换歌曲 · 音乐开关、播放模式与音量保存在本机</p>
+  </div>
+</div>
+<div id="modal-root"></div>
+  <canvas id="skillFxCanvas" class="skill-fx-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+  <div id="toast-root"></div>
+  <div id="fade-layer"></div>
+</div>
+<script src="vendor/canvaskit.js"></script>
+<script src="vendor/spine-canvaskit.min.js"></script>
+<script src="src/app.bundle.js"></script>
+</body>
+</html>

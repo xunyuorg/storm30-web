@@ -1,0 +1,38 @@
+[
+ {
+  "id": "diqiu",
+  "title": "地球上最后的夜晚",
+  "file": "assets/audio/music/diqiu.mp3",
+  "duration": 189.0
+ },
+ {
+  "id": "jinxing",
+  "title": "今夜星光灿烂",
+  "file": "assets/audio/music/jinxing.mp3",
+  "duration": 141.6
+ },
+ {
+  "id": "gudu",
+  "title": "孤独之歌",
+  "file": "assets/audio/music/gudu.mp3",
+  "duration": 111.1
+ },
+ {
+  "id": "qingganju",
+  "title": "青柑橘",
+  "file": "assets/audio/music/qingganju.mp3",
+  "duration": 84.8
+ },
+ {
+  "id": "gongsheng",
+  "title": "共生",
+  "file": "assets/audio/music/gongsheng.mp3",
+  "duration": 171.4
+ },
+ {
+  "id": "xiangbie",
+  "title": "相别",
+  "file": "assets/audio/music/xiangbie.mp3",
+  "duration": 218.9
+ }
+]
