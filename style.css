@@ -1337,3 +1337,15 @@ button{font-family:inherit}
 .action-grid .act-btn>i svg{display:block!important;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;margin:0!important;flex:none!important}
 .action-grid .act-btn>b{display:flex!important;align-items:center!important;justify-content:center!important;height:24px!important;line-height:24px!important;margin:0!important;padding:0!important;font-size:18px!important;white-space:nowrap!important}
 .action-grid .act-btn>small{display:flex!important;align-items:flex-start!important;justify-content:center!important;text-align:center!important;min-height:40px!important;width:100%!important;margin:0!important;padding:0 1px!important;font-size:14px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+
+
+/* 1.2 同局结算排名 */
+.ending-npc-rank{margin:14px auto 0;max-width:920px;width:100%;padding:12px 16px;border-radius:14px;border:1px solid rgba(214,177,115,.36);background:rgba(4,20,26,.72);text-align:left}
+.ending-npc-rank h4{margin:0 0 8px;color:#e7c58a;font-size:14px;letter-spacing:.08em}
+.ending-npc-rank .rank-sub{font-size:11px;color:#9ab3ac;font-weight:400;letter-spacing:0;margin-left:6px}
+.ending-rank-scroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 18px;max-height:186px;overflow:auto;padding-right:4px}
+.ending-rank-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 8px;border-radius:6px;font-size:13px;color:#cfdcd6}
+.ending-rank-row.me{background:rgba(214,177,115,.16);color:#ffe7b8;font-weight:700}
+.ending-rank-row small{font-size:10.5px;color:#8da5a0;margin-left:4px}
+.ending-rank-row strong{font-variant-numeric:tabular-nums}
+@media(max-width:640px){.ending-rank-scroll{grid-template-columns:1fr}.ending-npc-rank{max-height:190px}}
