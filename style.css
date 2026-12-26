@@ -1349,3 +1349,27 @@ button{font-family:inherit}
 .ending-rank-row small{font-size:10.5px;color:#8da5a0;margin-left:4px}
 .ending-rank-row strong{font-variant-numeric:tabular-nums}
 @media(max-width:640px){.ending-rank-scroll{grid-template-columns:1fr}.ending-npc-rank{max-height:190px}}
+
+
+/* 1.2 大型事件：紧凑投票 / 说明 / 独立结局（自适应高度，按钮居中统一） */
+.modal-card.large-event-card{max-width:1000px;max-height:86vh;overflow:hidden;display:flex;flex-direction:column}
+.modal-card.large-event-card.le-ending-card{max-width:680px}
+.large-event-modal{display:flex;flex-direction:column;max-height:86vh;min-height:0;box-sizing:border-box;padding:26px 30px 22px;width:100%}
+.large-event-modal .le-head{flex:0 0 auto;padding-right:36px}
+.large-event-modal .le-head h3{font-size:32px;line-height:1.25;margin:0 0 8px}
+.large-event-modal .le-head .eyebrow{margin:0 0 4px}
+.large-event-modal .le-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#456568 transparent}
+.large-event-modal .le-desc{font-size:15px;line-height:1.8;margin:0 0 4px;color:#cbd8cf}
+.large-event-modal .le-sub{font-family:var(--serif);font-size:15px;font-weight:700;color:#e6d1aa;margin:12px 0 4px}
+.large-event-modal .le-obs{margin:0 0 4px;padding-left:20px;color:#bbd1c9;font-size:14px;line-height:1.7}
+.large-event-modal .le-obs li{margin:1px 0}
+.large-event-modal .le-impact{margin:8px 0 2px;color:#e8c891;font-size:15px}
+.large-event-modal .le-foot{flex:0 0 auto;display:flex;justify-content:center;align-items:center;padding-top:14px}
+.large-event-modal .le-primary{display:flex;flex-direction:row;align-items:center;justify-content:center;text-align:center;width:190px;min-height:46px;padding:8px 20px;border-radius:10px;border:0;background:linear-gradient(180deg,#f0dbb0,#c8a36c);color:#172325;font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:.04em;line-height:1.2;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.large-event-modal .le-primary:hover{filter:brightness(1.06)}
+.modal-card.large-event-card .modal-close{right:14px;top:14px}
+.le-vote-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:8px;padding-bottom:2px}
+.le-vote-list .le-vote-btn{display:flex;flex-direction:row;align-items:center;justify-content:center;width:100%;min-height:44px;padding:6px 8px;border-radius:9px;border:1px solid rgba(113,155,151,.55);background:#10333c;color:#ece2cc;font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.2;letter-spacing:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.le-vote-list .le-vote-btn:hover{border-color:#e5bf86;background:#17424c}
+@media(max-width:760px){.modal-card.large-event-card{width:calc(100% - 20px);max-height:88vh}.large-event-modal{max-height:88vh;padding:20px 18px 16px}.large-event-modal .le-head h3{font-size:26px}.le-vote-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.le-vote-list .le-vote-btn{min-height:40px;font-size:14px;padding:5px 4px}.large-event-modal .le-desc{font-size:14px;line-height:1.7}}
+@media(max-width:430px){.le-vote-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
